@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="셀러메이트 무료 판매 수익 계산기. 판매가와 원가, 수수료, 배송비를 계산해 예상 이익을 확인하세요.">
+<meta name="theme-color" content="#14233b">
+<title>셀러메이트 | 판매 수익 계산기</title>
+<style>
+:root{--navy:#14233b;--blue:#3868e8;--ink:#19263b;--muted:#68758b;--line:#e5eaf2;--bg:#f5f7fb;--green:#14835a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif}
+header{background:var(--navy);color:#fff;padding:18px max(20px,calc((100% - 1040px)/2));display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:21px}.logo span{color:#91b0ff}.nav{font-size:12px;color:#d3def1}
+main{max-width:1040px;margin:auto;padding:36px 20px 60px}.hero{margin-bottom:24px}.eyebrow{font-size:11px;color:var(--blue);font-weight:850;letter-spacing:1.5px}.hero h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.5px;margin:9px 0}.hero p{color:var(--muted);line-height:1.7;margin:0;max-width:700px}
+.layout{display:grid;grid-template-columns:1fr .9fr;gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:23px;box-shadow:0 7px 24px #1b2c4c08}
+h2{font-size:18px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);margin:0 0 18px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:13px;font-weight:750;margin-bottom:7px}.field input{width:100%;border:1px solid #dbe2ed;border-radius:10px;padding:12px;font-size:15px;outline:none}.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3868e81a}.hint{font-size:11px;color:#8792a5;margin-top:5px}
+button{border:0;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer}.primary{background:var(--blue);color:white}.soft{background:#edf1f7;color:#526078}.actions{display:flex;gap:9px;margin-top:18px}
+.output{background:linear-gradient(145deg,#172944,#25436e);color:white;border-radius:17px;padding:23px}.label{font-size:12px;color:#c9d7ee}.big{font-size:clamp(31px,4vw,42px);font-weight:900;letter-spacing:-1px;margin:7px 0}.good{color:#91e2bb}.bad{color:#ffb2a8}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.metric{background:#ffffff12;border:1px solid #ffffff20;border-radius:11px;padding:13px}.metric span{display:block;font-size:11px;color:#c9d7ee;margin-bottom:7px}.metric b{font-size:17px}.rows{margin-top:16px}.rowline{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff20;padding:9px 0;font-size:12px;color:#dbe5f4}.rowline b{color:white}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:19px}.info{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}.info b{font-size:13px}.info p{font-size:12px;line-height:1.55;color:var(--muted);margin:7px 0 0}.notice{margin-top:18px;color:#7b879a;font-size:11px;line-height:1.7}
+footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:#8792a5;font-size:11px;line-height:1.7}
+@media(max-width:740px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.nav{display:none}main{padding-top:26px}}
+@media(max-width:430px){.fields{grid-template-columns:1fr}.panel{padding:19px}}
+</style>
+</head>
+<body>
+<header><div class="logo">SELLER<span>MATE</span></div><div class="nav">온라인 판매자를 위한 무료 도구</div></header>
+<main>
+<section class="hero"><div class="eyebrow">SELLER TOOLKIT</div><h1>팔기 전에, 얼마나 남는지 확인하세요.</h1><p>판매가와 비용을 입력하면 예상 순이익과 이익률, 손익분기 판매가를 바로 계산합니다. 가입 없이 무료로 이용하세요.</p></section>
+<section class="layout">
+<div class="panel"><h2>판매 정보 입력</h2><p class="sub">금액은 원(₩), 수수료는 퍼센트로 입력하세요.</p>
+<div class="fields">
+<div class="field"><label for="price">상품 판매가</label><input id="price" type="number" min="0" value="30000"></div>
+<div class="field"><label for="cost">상품 원가</label><input id="cost" type="number" min="0" value="12000"></div>
+<div class="field"><label for="ship">판매자 부담 배송비</label><input id="ship" type="number" min="0" value="3000"><div class="hint">구매자가 배송비를 전액 부담하면 0원</div></div>
+<div class="field"><label for="rate">플랫폼 수수료율 (%)</label><input id="rate" type="number" min="0" max="100" step=".1" value="6"></div>
+<div class="field"><label for="etc">포장·기타 비용</label><input id="etc" type="number" min="0" value="500"></div>
+<div class="field"><label for="ads">주문당 광고비</label><input id="ads" type="number" min="0" value="0"></div>
+</div><div class="actions"><button class="primary" id="reset">기본값으로 초기화</button></div></div>
+<div class="output" aria-live="polite"><div class="label">예상 주문당 순이익</div><div class="big good" id="profit">14,200원</div><div class="label" id="status">입력한 비용 기준의 단순 예상치입니다.</div>
+<div class="mini"><div class="metric"><span>순이익률</span><b id="margin">47.3%</b></div><div class="metric"><span>플랫폼 수수료</span><b id="fee">1,800원</b></div></div>
+<div class="rows"><div class="rowline"><span>상품 원가</span><b id="rCost">12,000원</b></div><div class="rowline"><span>배송비</span><b id="rShip">3,000원</b></div><div class="rowline"><span>포장·기타 비용</span><b id="rEtc">500원</b></div><div class="rowline"><span>광고비</span><b id="rAds">0원</b></div><div class="rowline"><span>손익분기 판매가</span><b id="breakEven">16,489원</b></div></div></div>
+</section>
+<section class="cards">
+<div class="info"><b>① 비용을 빠짐없이 입력</b><p>배송, 포장, 광고처럼 주문마다 발생하는 비용을 포함해야 현실적인 예상치를 얻을 수 있어요.</p></div>
+<div class="info"><b>② 수수료율 확인</b><p>플랫폼과 상품 카테고리에 따라 수수료가 다릅니다. 판매자센터의 최신 기준을 확인하세요.</p></div>
+<div class="info"><b>③ 여러 가격으로 비교</b><p>판매가를 바꿔가며 이익률을 비교하고, 할인 전후의 수익 구조를 살펴보세요.</p></div>
+</section>
+<p class="notice">안내: 계산 결과는 입력값에 따른 참고용 추정치입니다. 부가세·세금·반품·환불·쿠폰·별도 결제 수수료 등은 포함되지 않을 수 있습니다. 실제 정산 기준은 이용하는 플랫폼의 정책을 확인하세요. 본 서비스는 세무·회계·투자 자문을 제공하지 않습니다.</p>
+</main>
+<footer>SELLERMATE · 무료 판매 수익 계산 도구<br>베타 버전</footer>
+<script>
+const $=id=>document.getElementById(id), n=id=>Math.max(0,Number($(id).value)||0), won=x=>Number.isFinite(x)?Math.round(x).toLocaleString('ko-KR')+'원':'계산 불가';
+function calc(){let p=n('price'),c=n('cost'),s=n('ship'),r=Math.min(100,n('rate'))/100,e=n('etc'),a=n('ads'),f=p*r,profit=p-c-s-e-a-f,be=r<1?(c+s+e+a)/(1-r):Infinity;
+$('profit').textContent=won(profit);$('profit').className='big '+(profit>=0?'good':'bad');$('status').textContent=profit>=0?'입력한 비용 기준의 단순 예상치입니다.':'현재 조건에서는 주문당 손실이 예상됩니다.';$('margin').textContent=(p?profit/p*100:0).toFixed(1)+'%';$('fee').textContent=won(f);$('rCost').textContent=won(c);$('rShip').textContent=won(s);$('rEtc').textContent=won(e);$('rAds').textContent=won(a);$('breakEven').textContent=won(be)}
+['price','cost','ship','rate','etc','ads'].forEach(id=>$(id).addEventListener('input',calc));
+$('reset').addEventListener('click',()=>{Object.entries({price:30000,cost:12000,ship:3000,rate:6,etc:500,ads:0}).forEach(([k,v])=>$(k).value=v);calc()});calc();
+</script>
+</body></html>
